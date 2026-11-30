@@ -89,8 +89,10 @@ def normalize_game(summary, season):
         raise ValueError("Game is not final")
     competitors = {str(c["id"]): c for c in comp.get("competitors", [])}
     boxes = summary.get("boxscore", {}).get("teams", [])
-    if len(boxes) != 2 or len(competitors) != 2:
-        raise ValueError("Final game has no complete two-team boxscore")
+    if len(competitors) != 2:
+        raise ValueError("Final game has no complete matchup")
+    by_team = {str(box["team"]["id"]): box for box in boxes}
+    boxes = [by_team.get(tid, {"team": c["team"], "statistics": []}) for tid, c in competitors.items()]
     rows, players = [], []
     game_id = str(header["id"])
     game_date = datetime.fromisoformat(comp["date"].replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")).date().isoformat()
@@ -116,12 +118,12 @@ def normalize_game(summary, season):
         opponent = next(c for tid, c in competitors.items() if tid != team_id)
         raw = {s["name"]: s.get("displayValue") for s in box.get("statistics", [])}
         stats = normalize_stats(raw)
-        if stats["field_goals_attempted"] is None:
-            raise ValueError("Final game has missing shooting statistics")
         bench = [p for p in players if p["team_id"] == team_id and not p["starter"]]
         team_players = [p for p in players if p["team_id"] == team_id]
         player_total = sum(p["points"] or 0 for p in team_players)
         score = number(competitor.get("score"))
+        if score is None or number(opponent.get("score")) is None:
+            raise ValueError("Final game has no final scores")
         stats["bench_points"] = sum(p["points"] or 0 for p in bench) if team_players and player_total == score else None
         rows.append({"game_id": game_id, "season": season, "game_date": game_date,
                      "team_id": team_id, "team_name": team["displayName"],
@@ -129,6 +131,7 @@ def normalize_game(summary, season):
                      "team_color": "#" + team.get("color", "2563eb").lstrip("#"),
                      "opponent_id": str(opponent["id"]), "opponent_name": opponent["team"]["displayName"],
                      "home_away": competitor.get("homeAway"), "team_score": score,
+                     "boxscore_available": stats["field_goals_attempted"] is not None,
                      "opponent_score": number(opponent.get("score")),
                      "conference_game": bool(comp.get("conferenceCompetition")), **stats})
     return {"team_games": rows, "player_games": players}
@@ -234,11 +237,13 @@ def update(season, through, workers=4):
         row["conference_id"] = membership.get("conference_id", "non-d1")
         row["conference"] = membership.get("conference", "Non-Division I opponent")
     # Only D-I teams become chart/query teams, but keep both sides of every matchup.
+    incomplete_boxes = sorted({r["game_id"] for r in all_rows if not r.get("boxscore_available", True)})
     metadata = {"season": season, "season_label": f"{season - 1}-{str(season)[-2:]}",
                 "updated_at": datetime.now(timezone.utc).isoformat(), "through": end.isoformat(),
                 "first_game": min(r["game_date"] for r in all_rows), "last_game": max(r["game_date"] for r in all_rows),
                 "games": len({r["game_id"] for r in all_rows}), "discovered_games": len(events),
-                "unavailable_games": failures, "teams_with_games": len(set(counts) & set(teams)),
+                "unavailable_games": failures, "incomplete_boxscores": incomplete_boxes,
+                "teams_with_games": len(set(counts) & set(teams)),
                 "source": "ESPN public scoreboards and final boxscores", "timezone": "America/New_York"}
     write_json(season_dir / "season.json", {"metadata": metadata, "teams": list(teams.values()),
                                                "conferences": conferences, "team_games": all_rows})

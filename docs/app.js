@@ -46,7 +46,8 @@ async function loadSeason() {
     renderConditions(); updateQueryStats(); updateScope(true);
     const m = dataset.metadata;
     const unavailable = m.discovered_games - m.games;
-    $("coverageMessage").textContent = `${m.season_label} · ${m.games.toLocaleString()} loaded games of ${m.discovered_games.toLocaleString()} final games found · ${m.teams_with_games} D-I teams with boxscores · ${m.first_game} to ${m.last_game} (Eastern). Updated ${new Date(m.updated_at).toLocaleString()}.${unavailable ? ` ${unavailable} boxscores unavailable; coverage is incomplete.` : ""}`;
+    const partial = m.incomplete_boxscores?.length || 0;
+    $("coverageMessage").textContent = `${m.season_label} · ${m.games.toLocaleString()} loaded games of ${m.discovered_games.toLocaleString()} final games found · ${m.teams_with_games} D-I teams · ${m.first_game} to ${m.last_game} (Eastern). Updated ${new Date(m.updated_at).toLocaleString()}.${unavailable ? ` ${unavailable} games unavailable; coverage is incomplete.` : ""}${partial ? ` ${partial} games have incomplete boxscore statistics; available scores are retained and missing stats stay blank.` : ""}`;
     setBusy(false);
   } catch (error) {
     if (sequence !== loadSequence) return;

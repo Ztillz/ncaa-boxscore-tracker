@@ -32,6 +32,7 @@ async function initGamePage() {
 
   document.getElementById("gameTitle").textContent = matchup;
   document.getElementById("gameSubtitle").textContent = `${gameDate} | Game ID: ${gameId}`;
+  if (gameTeams.some(team => team.boxscore_available === false)) document.getElementById("gameSubtitle").textContent += " | Incomplete boxscore: missing statistics are blank.";
 
   renderTeamComparison(gameTeams);
   renderPlayerScoring(gamePlayers);

@@ -15,7 +15,7 @@ NCAA Division I men's basketball version of [Ztillz's CEBL Analytics Dashboard](
 
 ## Data and definitions
 
-The checked-in datasets include the full **2025–26** season (ending year **2026**) and the current **2026–27** season (ending year **2027**). Only final games with valid two-team boxscores are included. ESPN scoreboards are discovered one day at a time to avoid season-range response truncation. Both teams are retained for every game, including lower-division opponents, while chart/query team selections are limited to the season's Division I conference membership. Membership and names are read from ESPN's **season-specific standings**, rather than a hard-coded team list.
+The checked-in datasets include the full **2025–26** season (ending year **2026**) and the current **2026–27** season (ending year **2027**). Only final games with a complete matchup and final scores are included. Games with incomplete boxscore statistics retain their scores and available values; missing statistics remain null and a coverage notice identifies the gap. ESPN scoreboards are discovered one day at a time to avoid season-range response truncation. Both teams are retained for every game, including lower-division opponents, while chart/query team selections are limited to the season's Division I conference membership. Membership and names are read from ESPN's **season-specific standings**, rather than a hard-coded team list.
 
 Source endpoints used by `run_update.py`:
 
@@ -47,11 +47,11 @@ python -m unittest discover -s tests -v
 node --test tests/core.test.cjs
 ```
 
-`--season` uses the ending year. Without arguments, the current season and US Eastern calendar date are used. The default season rolls forward in November, keeping offseason daily runs on the most recently played season. Each season is discovered from November 1 through April 30 or the requested date, whichever comes first. Raw scoreboards are cached locally; boxscores older than three days are reused from the published per-game files. Recent games are fetched again for corrections. Delete the relevant local per-game JSON file to force a historical correction fetch. HTTP retries and a bounded four-request pool are used. Unavailable final boxscores are reported by game ID in the dataset metadata and retried next update; a run with no valid boxscores fails without replacing the last season dataset.
+`--season` uses the ending year. Without arguments, the current season and US Eastern calendar date are used. The default season rolls forward in November, keeping offseason daily runs on the most recently played season. Each season is discovered from November 1 through April 30 or the requested date, whichever comes first. Raw scoreboards are cached locally; boxscores older than three days are reused from the published per-game files. Recent games are fetched again for corrections. Delete the relevant local per-game JSON file to force a historical correction fetch. HTTP retries and a bounded four-request pool are used. Unavailable final boxscores are reported by game ID in the dataset metadata and retried next update; a run with no valid final games fails without replacing the last season dataset.
 
 ## GitHub Pages and updates
 
-The repository publishes `docs/` via `.github/workflows/pages.yml`. Set Settings → Pages → Source to **GitHub Actions**. Every push runs data and query logic checks, then deploys. The workflow also refreshes data daily at **11:00 UTC**, and provides a manual **Run workflow** action with an optional season ending year. Dataset changes are committed by the Actions bot; the same workflow deploys the updated files, avoiding reliance on a bot push triggering another workflow.
+The repository publishes `docs/` via `.github/workflows/pages.yml`. Set Settings → Pages → Source to **GitHub Actions**. Every push runs data and query logic checks, then deploys. The workflow also refreshes data daily at **11:00 UTC** (6 a.m. Eastern standard time / 7 a.m. Eastern daylight time), and provides a manual **Run workflow** action with an optional season ending year. Dataset changes are committed by the Actions bot; the same workflow deploys the updated files, avoiding reliance on a bot push triggering another workflow.
 
 The initial update covers completed games available at fetch time, not games still in progress. Additional seasons can be added through the manual workflow; they appear automatically in the season selector. No paid API credentials or repository secrets are required.
 

@@ -10,6 +10,18 @@ spec.loader.exec_module(pipeline)
 
 
 class PipelineTests(unittest.TestCase):
+    def test_final_scores_survive_missing_boxscore(self):
+        game = pipeline.normalize_game({"header": {"id": "123", "competitions": [{
+            "date": "2026-01-10T01:00Z", "status": {"type": {"completed": True}},
+            "competitors": [{"id": "a", "team": {"id": "a", "displayName": "A"}, "score": "80"},
+                            {"id": "b", "team": {"id": "b", "displayName": "B"}, "score": "70"}]
+        }]}}, 2026)
+        self.assertEqual(len(game["team_games"]), 2)
+        self.assertEqual(game["team_games"][0]["team_score"], 80)
+        self.assertEqual(game["team_games"][0]["game_date"], "2026-01-09")
+        self.assertFalse(game["team_games"][0]["boxscore_available"])
+        self.assertIsNone(game["team_games"][0]["three_point_percentage"])
+
     def test_missing_is_not_zero(self):
         stats = pipeline.normalize_stats({})
         self.assertIsNone(stats["stocks"])
