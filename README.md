@@ -25,7 +25,26 @@ Source endpoints used by `run_update.py`:
 
 These are public ESPN endpoints without a guaranteed API contract. ESPN retains rights to its data. This project is unofficial and is not affiliated with ESPN or the NCAA. No KenPom, NCAA NET, or screenshot conference-strength ratings are claimed or substituted for boxscore data.
 
-Tier definitions are editable in `config/tiers.json`. Power 5 includes ACC, Big 12, Big East, Big Ten, and SEC; Power 6 also includes Pac-12. Mid major includes A-10, American, Big West, C-USA, Ivy, MAC, MVC, Mountain West, Sun Belt, WCC, plus Pac-12 when Power 5 is selected. Remaining D-I conferences are grouped as low major. These are dashboard conventions, not official classifications or ratings. Changes to the configuration take effect on the next data update.
+### What the conference tiers mean
+
+All three tiers contain **Division I** teams. They are informal ways to group conferences by their general basketball profile and resources. They are not separate NCAA divisions, individual team rankings, or a prediction of who will win a game. A strong team from a smaller conference can be better than teams in a power conference.
+
+This dashboard uses the following editable definitions:
+
+| Tier | Conferences included |
+| --- | --- |
+| Power 5 | ACC, Big 12, Big East, Big Ten, SEC |
+| Power 6 | The same five, plus Pac-12 |
+| Mid major | A-10, American, Big West, C-USA, Ivy, MAC, Missouri Valley, Mountain West, Sun Belt, WCC; also Pac-12 when Power 5 is selected |
+| Low major | All remaining Division I conferences |
+
+The Power grouping control only changes where Pac-12 is placed. It does not change any scores, statistics, or conference membership. The specific mid/low boundary was chosen for this dashboard; it was not calculated from the conference-strength ratings in the reference image. Other analysts use different boundaries, and some call every conference outside the power group “mid major.” These labels have no single official NCAA definition. The dashboard's “Power 5” label is basketball-specific and should not be read as the historical football Power Five definition.
+
+For example, **Tier = Mid major** with **Conference = All conferences** compares teams across the conferences in the mid-major bucket. To study one conference without using tier labels, select **All tiers** and choose that conference directly.
+
+Definitions are stored in `config/tiers.json`; configuration changes take effect on the next data update. Team-to-conference membership comes from each selected season's ESPN standings, so realignment is preserved separately from these tier choices.
+
+Differential means the team value minus the opponent value in the same game. Chart legend averages use only games with available values.
 
 Missing stats remain `null`, are excluded from chart averages, and fail numerical query conditions. Percentages use made/attempted ratios on a 0–100 scale; zero attempts yield an unavailable percentage. Differential percentages are percentage points. Bench points are derived only if player scoring totals reconcile with the team score. Unsupported or universally missing metrics are omitted from selectors. Per-team game numbers run across the loaded season and remain stable when game filters change. Game dates use America/New_York; update timestamps are stored in UTC and displayed in the viewer's local timezone. The page shows loaded versus discovered final games and warns about missing boxscores.
 
@@ -58,3 +77,9 @@ The initial update covers completed games available at fetch time, not games sti
 ## Source attribution
 
 Interface styling and game chart code adapted from the user's [CEBL tracker](https://github.com/Ztillz/cebl-boxscore-tracker). The NCAA ingestion pipeline, conference/tier filters, shared data logic, and tests are specific to this project. Plotly.js is MIT licensed; see `docs/vendor/plotly.min.js` and `THIRD_PARTY_NOTICES.md`.
+
+## Source links
+
+- [ESPN scoreboards](https://www.espn.com/mens-college-basketball/scoreboard)
+- [Original CEBL interface source](https://github.com/Ztillz/cebl-boxscore-tracker)
+- [Exported CSV datasets](https://github.com/Ztillz/ncaa-boxscore-tracker/tree/main/data/processed)
