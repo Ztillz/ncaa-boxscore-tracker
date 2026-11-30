@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="NCAA Division I men's basketball boxscore trends and a simple team query tool, organized by conference and tier.">
   <title>NCAA Analytics Dashboard</title>
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=3">
   <script defer src="./vendor/plotly.min.js"></script>
-  <script defer src="./core.js?v=2"></script>
-  <script defer src="./app.js?v=2"></script>
+  <script defer src="./core.js?v=3"></script>
+  <script defer src="./app.js?v=3"></script>
 </head>
 <body>
   <header class="main-header">
@@ -16,12 +16,25 @@
     <nav class="dashboard-nav" aria-label="Dashboard"><a href="./" class="dashboard-nav-link active" aria-current="page">Analytics</a><a href="https://github.com/Ztillz/ncaa-boxscore-tracker" class="dashboard-nav-link">GitHub</a></nav>
   </header>
   <main>
-    <section class="controls scope-controls" aria-label="Data filters">
-      <label>Season<select id="seasonSelect" disabled></select></label>
-      <label>Tier<select id="tierSelect"><option value="ALL">All tiers</option><option value="power">Power 5/6</option><option value="mid">Mid major</option><option value="low">Low major</option></select></label>
-      <label>Power grouping<select id="powerSelect"><option value="power6">Power 6 (incl. Pac-12)</option><option value="power5">Power 5</option></select></label>
-      <label>Conference<select id="conferenceSelect" disabled></select></label>
-      <label>Games<select id="gameScopeSelect"><option value="ALL">All games</option><option value="conference">Conference games only</option><option value="d1">Division I opponents only</option></select></label>
+    <section aria-label="Data filters">
+      <div class="group-row">
+        <label class="season-control" for="seasonSelect">Season<select id="seasonSelect" disabled></select></label>
+        <fieldset id="groupControls" class="group-controls" disabled>
+          <legend>Team group</legend>
+          <div class="group-buttons">
+            <label><input type="radio" name="teamGroup" value="ALL"><span>All Division I</span></label>
+            <label><input type="radio" name="teamGroup" value="low"><span>Low major</span></label>
+            <label><input type="radio" name="teamGroup" value="mid"><span>Mid major</span></label>
+            <label><input type="radio" name="teamGroup" value="power5" checked><span>Power 5</span></label>
+            <label><input type="radio" name="teamGroup" value="power6"><span>Power 6</span></label>
+            <label><input id="tournamentGroup" type="radio" name="teamGroup" value="tournament"><span id="tournamentGroupLabel">Last year's NCAA tournament teams</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="controls scope-controls">
+        <label for="conferenceSelect">Conference<select id="conferenceSelect" disabled></select></label>
+        <label for="gameScopeSelect">Games<select id="gameScopeSelect"><option value="ALL">All games</option><option value="conference">Conference games only</option><option value="d1">Division I opponents only</option></select></label>
+      </div>
     </section>
     <p id="statusMessage" role="status" aria-live="polite">Loading NCAA boxscores…</p>
     <p id="coverageMessage" class="coverage" role="status"></p>
@@ -32,7 +45,7 @@
     </section>
     <section class="chart-card" aria-label="Team boxscore trends"><div id="teamTrendChart" role="img" aria-label="Game-by-game team statistics; use the table below for numerical data."></div><div id="mobileLegend" hidden aria-label="Toggle chart teams"></div><p id="chartMessage"></p></section>
     <section class="query-card">
-      <h2>Team Query Tool</h2><p class="helper">Uses the conference, tier, and game filters above. Add conditions to find games that match all of them, then expand a team to see its games.</p>
+      <h2>Team Query Tool</h2><p class="helper">Uses the team group, conference, and game filters above. Add conditions to find games that match all of them, then expand a team to see its games.</p>
       <div class="query-controls">
         <label class="sr-only" for="queryTeamSelect">Query team</label><select id="queryTeamSelect" disabled></select>
         <label class="sr-only" for="queryStatTypeSelect">Stat side</label><select id="queryStatTypeSelect"><option value="self">Team Stats</option><option value="opp">Opponent Stats</option></select>

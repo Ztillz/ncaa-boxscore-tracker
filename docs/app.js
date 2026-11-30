@@ -13,8 +13,10 @@ const STATS = {
 const $ = id => document.getElementById(id);
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const fmt = n => NCAA.numeric(n) === null ? "—" : Number(n).toFixed(Number.isInteger(Number(n)) ? 0 : 1);
-let dataset, tiers, comparisonRows = [], scopedRows = [], visibleTeams = [], conditions = [], matchedRows = [], queryRan = false;
+let dataset, tiers, tournamentField, comparisonRows = [], scopedRows = [], visibleTeams = [], conditions = [], matchedRows = [], queryRan = false;
 let loadSequence = 0;
+const activeGroup = () => document.querySelector('input[name="teamGroup"]:checked').value;
+const GROUP_NAMES = {ALL: "All Division I", low: "Low major", mid: "Mid major", power5: "Power 5", power6: "Power 6", tournament: "Last year's NCAA tournament teams"};
 
 async function getJSON(url) {
   const response = await fetch(`${url}?updated=${Date.now()}`, {cache: "no-store"});
@@ -26,7 +28,8 @@ function options(select, values, selected) {
   if (values.some(([value]) => String(value) === String(selected))) select.value = selected;
 }
 function setBusy(busy) {
-  for (const id of ["seasonSelect", "conferenceSelect", "statSelect", "chartTeamSelect", "queryTeamSelect", "queryStatSelect", "addConditionBtn", "runQueryBtn"]) $(id).disabled = busy;
+  $("groupControls").disabled = busy;
+  for (const id of ["seasonSelect", "conferenceSelect", "gameScopeSelect", "statSelect", "chartTeamSelect", "queryTeamSelect", "queryStatSelect", "addConditionBtn", "runQueryBtn"]) $(id).disabled = busy;
 }
 async function loadSeason() {
   const sequence = ++loadSequence;
@@ -34,12 +37,21 @@ async function loadSeason() {
   $("statusMessage").textContent = "Loading NCAA boxscores…";
   $("statusMessage").classList.remove("error");
   try {
-    const result = await getJSON(`./data/${$("seasonSelect").value}/season.json`);
+    const season = Number($("seasonSelect").value);
+    const [result, field] = await Promise.all([
+      getJSON(`./data/${season}/season.json`),
+      getJSON(`./data/tournaments/${season - 1}.json`).catch(() => null)
+    ]);
     if (sequence !== loadSequence) return;
     dataset = result;
+    tournamentField = field?.complete && field.tournament_year === season - 1 ? field : null;
+    $("tournamentGroup").disabled = !tournamentField;
+    $("tournamentGroupLabel").textContent = `Last year's NCAA tournament teams${tournamentField ? ` (${tournamentField.team_ids.length})` : ""}`;
+    if (activeGroup() === "tournament" && !tournamentField) document.querySelector('input[name="teamGroup"][value="ALL"]').checked = true;
     history.replaceState(null, "", `?season=${result.metadata.season}`);
     comparisonRows = NCAA.comparisons(dataset.team_games);
     conditions = []; queryRan = false; matchedRows = [];
+    $("downloadBtn").disabled = true;
     $("queryResults").replaceChildren(); $("queryFeedback").textContent = "";
     const available = Object.entries(STATS).filter(([, key]) => dataset.team_games.some(row => NCAA.numeric(row[key]) !== null));
     options($("statSelect"), available.map(([label, key]) => [key, label]), $("statSelect").value);
@@ -60,24 +72,22 @@ async function loadSeason() {
     console.error(error);
   }
 }
-function updateScope(resetConference = false) {
+function updateScope(resetConference = false, resetTeams = false) {
   if (!dataset) return;
-  const tierValue = $("tierSelect").value;
-  const conferenceValue = $("conferenceSelect").value;
-  const conferences = dataset.conferences.filter(c => tierValue === "ALL" || NCAA.tier(c.id, tiers, $("powerSelect").value) === tierValue).sort((a, b) => a.name.localeCompare(b.name));
-  const preferred = resetConference && conferences.some(c => c.id === "23") ? "23" : conferenceValue;
-  options($("conferenceSelect"), [["ALL", "All conferences"], ...conferences.map(c => [c.id, c.name])], preferred);
-  const conference = $("conferenceSelect").value;
-  const allowedConferenceIds = new Set(conferences.map(c => c.id));
-  visibleTeams = dataset.teams.filter(t => allowedConferenceIds.has(t.conference_id) && (conference === "ALL" || t.conference_id === conference)).sort((a, b) => a.name.localeCompare(b.name));
+  const group = activeGroup();
+  const scope = NCAA.groupScope(dataset.teams, dataset.conferences, tiers, group, tournamentField?.team_ids || [], resetConference ? "ALL" : $("conferenceSelect").value);
+  options($("conferenceSelect"), [["ALL", "All in this group"], ...scope.conferences.map(c => [c.id, c.name])], scope.conference);
+  const conference = scope.conference;
+  visibleTeams = scope.teams;
   const ids = new Set(visibleTeams.map(t => t.id));
   const allD1Ids = new Set(dataset.teams.map(t => t.id));
   scopedRows = comparisonRows.filter(r => ids.has(r.team_id) && ($("gameScopeSelect").value !== "conference" || r.conference_game) && ($("gameScopeSelect").value !== "d1" || allD1Ids.has(r.opponent_id)));
   const teamsWithGames = new Set(scopedRows.map(r => r.team_id));
   const teamOptions = visibleTeams.filter(t => teamsWithGames.has(t.id)).map(t => [t.id, t.name]);
-  options($("chartTeamSelect"), [["ALL", "All teams in scope"], ...teamOptions], $("chartTeamSelect").value);
-  options($("queryTeamSelect"), [["ALL", "All Teams"], ...teamOptions], $("queryTeamSelect").value);
-  $("statusMessage").textContent = `${conference === "ALL" ? "All selected conferences" : $("conferenceSelect").selectedOptions[0].textContent} · ${teamsWithGames.size} teams · ${new Set(scopedRows.map(r => r.game_id)).size} games in scope`;
+  options($("chartTeamSelect"), [["ALL", "All teams in scope"], ...teamOptions], resetConference || resetTeams ? "ALL" : $("chartTeamSelect").value);
+  options($("queryTeamSelect"), [["ALL", "All Teams"], ...teamOptions], resetConference || resetTeams ? "ALL" : $("queryTeamSelect").value);
+  const groupLabel = group === "tournament" ? `${tournamentField?.tournament_year} NCAA tournament teams` : GROUP_NAMES[group];
+  $("statusMessage").textContent = `${groupLabel} · ${conference === "ALL" ? "All in this group" : $("conferenceSelect").selectedOptions[0].textContent} · ${teamsWithGames.size} teams · ${new Set(scopedRows.map(r => r.game_id)).size} games in scope`;
   renderChart();
   if (queryRan) runQuery();
 }
@@ -198,7 +208,9 @@ async function init() {
     const [index, config] = await Promise.all([getJSON("./data/index.json"), getJSON("./data/tiers.json")]); tiers = config;
     options($("seasonSelect"), index.seasons.map(s => [String(s), `${s - 1}-${String(s).slice(-2)}`]), new URLSearchParams(location.search).get("season"));
     $("seasonSelect").onchange = loadSeason;
-    for (const id of ["tierSelect", "powerSelect", "conferenceSelect", "gameScopeSelect"]) $(id).onchange = () => updateScope();
+    for (const radio of document.querySelectorAll('input[name="teamGroup"]')) radio.onchange = () => updateScope(true, true);
+    $("conferenceSelect").onchange = () => updateScope(false, true);
+    $("gameScopeSelect").onchange = () => updateScope();
     for (const id of ["statSelect", "chartTeamSelect", "modeSelect"]) $(id).onchange = renderChart;
     $("queryStatTypeSelect").onchange = updateQueryStats;
     $("addConditionBtn").onclick = addCondition; $("runQueryBtn").onclick = runQuery;

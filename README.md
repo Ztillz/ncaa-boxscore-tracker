@@ -6,7 +6,7 @@ NCAA Division I men's basketball version of [Ztillz's CEBL Analytics Dashboard](
 
 ## Features
 
-- Filter by season, conference, Power 5/6, mid major, or low major.
+- Choose one team-group button: All Division I, Low major, Mid major, Power 5, Power 6, or last year’s NCAA tournament teams. Then narrow that group to one conference or All in this group.
 - Plot game-by-game totals or opponent differentials, with team colors and averages.
 - Filter to conference games or Division I opponents; isolate one team or use the chart legend.
 - Combine basic numerical conditions on team and opponent statistics. Expand matching teams for dates, scores, selected condition values, and game detail charts.
@@ -35,12 +35,20 @@ This dashboard uses the following editable definitions:
 | --- | --- |
 | Power 5 | ACC, Big 12, Big East, Big Ten, SEC |
 | Power 6 | The same five, plus Pac-12 |
-| Mid major | A-10, American, Big West, C-USA, Ivy, MAC, Missouri Valley, Mountain West, Sun Belt, WCC; also Pac-12 when Power 5 is selected |
-| Low major | All remaining Division I conferences |
+| Mid major | A-10, American, Big West, C-USA, Ivy, MAC, Missouri Valley, Mountain West, Sun Belt, WCC |
+| Low major | All remaining Division I conferences outside Power 6 and Mid major |
 
-The Power grouping control only changes where Pac-12 is placed. It does not change any scores, statistics, or conference membership. The specific mid/low boundary was chosen for this dashboard; it was not calculated from the conference-strength ratings in the reference image. Other analysts use different boundaries, and some call every conference outside the power group “mid major.” These labels have no single official NCAA definition. The dashboard's “Power 5” label is basketball-specific and should not be read as the historical football Power Five definition.
+Exactly one group button is active. **Power 5 is a subset of Power 6**, while **Mid major and Low major exclude all Power 6 conferences**. These buttons are presets, not a ladder of increasingly inclusive tiers. An All Division I button includes every group.
 
-For example, **Tier = Mid major** with **Conference = All conferences** compares teams across the conferences in the mid-major bucket. To study one conference without using tier labels, select **All tiers** and choose that conference directly.
+Selecting a group resets Conference to **All in this group** and resets the chart/query team selectors to all matching teams. The conference dropdown only lists conferences represented in that group. Choosing one conference narrows the selected group; it never adds other teams from that conference. Both the graph and query tool use the same scope.
+
+The specific mid/low boundary was chosen for this dashboard; it was not calculated from the reference image's strength ratings. Other analysts may classify conferences differently. These labels have no single official NCAA definition, and the dashboard's Power 5 label is basketball-specific.
+
+### Last year's NCAA tournament teams
+
+This preset includes every school in the **previous season's NCAA men's tournament field**, including First Four/opening-round participants, and displays their games from the season currently selected. It does not restrict the game list to tournament games. For **2026–27**, it uses the 68 participants from the **2026** tournament; for **2025–26**, it uses the 68 participants from **2025**. It tracks school programs, not returning individual players. Conference choices use the viewed season's membership, preserving realignment. For example, Gonzaga appears in Pac-12 when viewing 2026–27 even though its 2026 tournament appearance was as a WCC member.
+
+Verified fields are stored in `docs/data/tournaments/<year>.json`, with team IDs and source event IDs. The updater discovers missing previous-year fields from completed ESPN events explicitly labeled Men's Basketball Championship, excluding NIT/CBI and other postseason events. It requires a completed national championship and a consistent single-elimination field before saving. It validates the actual field size rather than assuming all future tournaments will have 68 teams. Existing verified fields are reused, so the daily workflow does not repeatedly fetch historical tournaments. If a field is unavailable, its button is disabled instead of displaying a fabricated list.
 
 Definitions are stored in `config/tiers.json`; configuration changes take effect on the next data update. Team-to-conference membership comes from each selected season's ESPN standings, so realignment is preserved separately from these tier choices.
 

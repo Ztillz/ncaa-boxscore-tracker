@@ -352,3 +352,20 @@ a { color: #93c5fd; }
 #mobileLegend button { background: #fff; color: #1f2937; border: 1px solid #cbd5e1; border-left: 6px solid; border-radius: 4px; padding: 8px; font-size: 14px; text-align: left; }
 #mobileLegend button[aria-pressed="false"] { opacity: .5; text-decoration: line-through; }
 @media (max-width: 800px) { #teamTrendChart { height: 480px; } }
+.group-row { display: flex; align-items: flex-end; gap: 24px; margin-bottom: 20px; flex-wrap: wrap; }
+.season-control { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.group-controls { margin: 0; padding: 0; border: 0; min-width: 0; }
+.group-controls legend { padding: 0; margin-bottom: 8px; font-size: 14px; }
+.group-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.group-buttons label { position: relative; cursor: pointer; }
+.group-buttons input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.group-buttons span { display: flex; align-items: center; min-height: 42px; box-sizing: border-box; padding: 10px 14px; border: 1px solid #4b5563; border-radius: 8px; color: #d1d5db; background: #1f2937; font-size: 14px; font-weight: 600; }
+.group-buttons input:checked + span { background: #2563eb; border-color: #60a5fa; color: white; }
+.group-buttons input:focus-visible + span { outline: 3px solid #93c5fd; outline-offset: 3px; }
+.group-buttons input:disabled + span { opacity: .55; cursor: wait; }
+@media (max-width: 800px) {
+  .group-row { gap: 16px; }
+  .group-controls { width: 100%; }
+  .scope-controls { grid-template-columns: minmax(0,1fr); }
+  .group-buttons span { min-height: 44px; }
+}

@@ -167,7 +167,64 @@ def write_csv(path, rows):
         writer.writerows(rows)
 
 
+def build_tournament_field(events, year):
+    """Identify the actual NCAA field, including opening-round participants, not NIT/CBI teams."""
+    games = {}
+    championship = False
+    for event in events:
+        if event.get("season", {}).get("year") != year:
+            continue
+        if not event.get("status", {}).get("type", {}).get("completed"):
+            continue
+        comp = (event.get("competitions") or [{}])[0]
+        headlines = [n.get("headline", "").lower() for n in comp.get("notes", [])]
+        if not any(h.startswith(("ncaa men's basketball championship -", "men's basketball championship -")) for h in headlines):
+            continue
+        games[str(event["id"])] = event
+        championship |= any(h.endswith(" - national championship") for h in headlines)
+    teams = {}
+    for event in games.values():
+        for side in event["competitions"][0].get("competitors", []):
+            teams[str(side["id"])] = side["team"]["displayName"]
+    # Validate a completed single-elimination field, without assuming future fields stay at 68.
+    if not championship or len(teams) < 64 or len(games) != len(teams) - 1:
+        raise ValueError(f"Incomplete {year} NCAA tournament field: {len(teams)} teams / {len(games)} games")
+    return {"tournament_year": year, "team_ids": sorted(teams),
+            "teams": [{"id": tid, "name": teams[tid]} for tid in sorted(teams)],
+            "games": len(games), "event_ids": sorted(games), "complete": True,
+            "source": "ESPN completed NCAA Men's Basketball Championship events, including opening rounds"}
+
+
+def ensure_tournament_field(year):
+    path = ROOT / "docs" / "data" / "tournaments" / f"{year}.json"
+    if path.exists():
+        existing = json.loads(path.read_text(encoding="utf-8"))
+        if existing.get("complete") and existing.get("tournament_year") == year:
+            return existing
+    start, end = date(year, 3, 1), date(year, 4, 15)
+    cache = ROOT / ".cache" / str(year)
+    cache.mkdir(parents=True, exist_ok=True)
+    days = [start + timedelta(days=i) for i in range((end - start).days + 1)]
+    def load_day(day):
+        cached = cache / f"scoreboard-{day.isoformat()}.json"
+        if cached.exists():
+            return json.loads(cached.read_text(encoding="utf-8"))
+        payload = fetch(f"{BASE}/site/v2/{SPORT}/scoreboard?dates={day:%Y%m%d}&groups=50&limit=1000")
+        events = payload.get("events", [])
+        if len(events) >= 1000:
+            raise ValueError("Tournament discovery reached scoreboard limit")
+        write_json(cached, events)
+        return events
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        events = [event for daily in executor.map(load_day, days) for event in daily]
+    field = build_tournament_field(events, year)
+    write_json(path, field)
+    print(f"Verified {year} NCAA tournament field: {len(field['team_ids'])} teams", flush=True)
+    return field
+
+
 def update(season, through, workers=4):
+    ensure_tournament_field(season - 1)
     teams, conferences = get_membership(season)
     start = date(season - 1, 11, 1)
     end = min(through, date(season, 4, 30))

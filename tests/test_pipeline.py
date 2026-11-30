@@ -10,6 +10,42 @@ spec.loader.exec_module(pipeline)
 
 
 class PipelineTests(unittest.TestCase):
+    def test_tournament_field_excludes_other_postseason_and_unfinished_games(self):
+        events = []
+        remaining = list(range(64))
+        while len(remaining) > 1:
+            next_round = []
+            for index in range(0, len(remaining), 2):
+                a, b = remaining[index:index + 2]
+                headline = "Men's Basketball Championship - National Championship" if len(remaining) == 2 else "NCAA Men's Basketball Championship - East Region - 1st Round"
+                events.append({"id": str(len(events)), "season": {"year": 2026},
+                               "status": {"type": {"completed": True}}, "competitions": [{
+                                   "notes": [{"headline": headline}],
+                                   "competitors": [{"id": str(t), "team": {"displayName": f"Team {t}"}} for t in (a, b)]}]})
+                next_round.append(a)
+            remaining = next_round
+        # Duplicate discovery must not inflate the field. Other postseason and live games do not qualify.
+        events += [events[0], {"id": "nit", "season": {"year": 2026}, "status": {"type": {"completed": True}},
+                              "competitions": [{"notes": [{"headline": "NIT - National Championship"}],
+                                                "competitors": [{"id": "nit-a", "team": {"displayName": "Other"}}]}]},
+                   {"id": "live", "season": {"year": 2026}, "status": {"type": {"completed": False}},
+                    "competitions": [{"notes": [{"headline": "NCAA Men's Basketball Championship - First Four"}]}]}]
+        field = pipeline.build_tournament_field(events, 2026)
+        self.assertEqual(len(field["team_ids"]), 64)
+        self.assertEqual(field["games"], 63)
+        self.assertNotIn("nit-a", field["team_ids"])
+        with self.assertRaises(ValueError):
+            pipeline.build_tournament_field(events[:-4], 2026)
+
+    def test_published_tournament_fields(self):
+        for year in (2025, 2026):
+            field = json.loads((ROOT / f"docs/data/tournaments/{year}.json").read_text(encoding="utf-8"))
+            self.assertTrue(field["complete"])
+            self.assertEqual(field["tournament_year"], year)
+            self.assertEqual(len(field["team_ids"]), 68)
+            self.assertEqual(len(set(field["team_ids"])), 68)
+            self.assertEqual(len(set(field["event_ids"])), 67)
+
     def test_final_scores_survive_missing_boxscore(self):
         game = pipeline.normalize_game({"header": {"id": "123", "competitions": [{
             "date": "2026-01-10T01:00Z", "status": {"type": {"completed": True}},
