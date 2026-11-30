@@ -17,7 +17,7 @@ let dataset, tiers, comparisonRows = [], scopedRows = [], visibleTeams = [], con
 let loadSequence = 0;
 
 async function getJSON(url) {
-  const response = await fetch(url);
+  const response = await fetch(`${url}?updated=${Date.now()}`, {cache: "no-store"});
   if (!response.ok) throw new Error(`Could not load ${url} (HTTP ${response.status})`);
   return response.json();
 }
@@ -47,7 +47,7 @@ async function loadSeason() {
     const m = dataset.metadata;
     const unavailable = m.discovered_games - m.games;
     const partial = m.incomplete_boxscores?.length || 0;
-    $("coverageMessage").textContent = `${m.season_label} · ${m.games.toLocaleString()} loaded games of ${m.discovered_games.toLocaleString()} final games found · ${m.teams_with_games} D-I teams · ${m.first_game} to ${m.last_game} (Eastern). Updated ${new Date(m.updated_at).toLocaleString()}.${unavailable ? ` ${unavailable} games unavailable; coverage is incomplete.` : ""}${partial ? ` ${partial} games have incomplete boxscore statistics; available scores are retained and missing stats stay blank.` : ""}`;
+    $("coverageMessage").textContent = `${m.season_label} · ${m.games.toLocaleString()} loaded games of ${m.discovered_games.toLocaleString()} final games found · ${m.teams_with_games} D-I teams · ${m.first_game} to ${m.last_game} (Eastern). Updated ${new Date(m.updated_at).toLocaleString()}.${unavailable ? ` ${unavailable} games unavailable; coverage is incomplete.` : ""}${partial ? ` ${partial} ${partial === 1 ? "game has" : "games have"} incomplete boxscore statistics; available scores are retained and missing stats stay blank.` : ""}`;
     setBusy(false);
   } catch (error) {
     if (sequence !== loadSequence) return;
