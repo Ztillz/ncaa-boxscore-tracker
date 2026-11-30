@@ -1,0 +1,81 @@
+name: Update data and deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      season:
+        description: 'Season ending year (blank = current season)'
+        required: false
+        type: string
+  schedule:
+    - cron: '0 11 * * *'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ncaa-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        if: github.event_name != 'push'
+        with:
+          path: .cache
+          key: ncaa-scoreboards-${{ github.run_id }}
+          restore-keys: ncaa-scoreboards-
+      - name: Refresh NCAA boxscores
+        if: github.event_name != 'push'
+        env:
+          REQUESTED_SEASON: ${{ inputs.season }}
+        run: |
+          if [ -n "$REQUESTED_SEASON" ]; then
+            python run_update.py --season "$REQUESTED_SEASON"
+          else
+            python run_update.py
+          fi
+      - name: Check pipeline and dataset
+        run: python -m unittest discover -s tests -v
+      - name: Check dashboard logic
+        run: |
+          node --check docs/app.js
+          node --check docs/game.js
+          node --test tests/core.test.cjs
+      - name: Commit refreshed data
+        if: github.event_name != 'push'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/data data/processed
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update NCAA boxscores'
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

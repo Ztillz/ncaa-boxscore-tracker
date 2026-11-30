@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NCAA Division I men's basketball boxscore trends and a simple team query tool, organized by conference and tier.">
+  <title>NCAA Analytics Dashboard</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/plotly.min.js"></script>
+  <script defer src="./core.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="main-header">
+    <div class="header-title"><h1>NCAA Analytics Dashboard</h1><p>Division I men’s basketball · Boxscore trends &amp; team queries</p></div>
+    <nav class="dashboard-nav" aria-label="Dashboard"><a href="./" class="dashboard-nav-link active" aria-current="page">Analytics</a><a href="https://github.com/Ztillz/ncaa-boxscore-tracker" class="dashboard-nav-link">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="controls scope-controls" aria-label="Data filters">
+      <label>Season<select id="seasonSelect" disabled></select></label>
+      <label>Tier<select id="tierSelect"><option value="ALL">All tiers</option><option value="power">Power 5/6</option><option value="mid">Mid major</option><option value="low">Low major</option></select></label>
+      <label>Power grouping<select id="powerSelect"><option value="power6">Power 6 (incl. Pac-12)</option><option value="power5">Power 5</option></select></label>
+      <label>Conference<select id="conferenceSelect" disabled></select></label>
+      <label>Games<select id="gameScopeSelect"><option value="ALL">All games</option><option value="conference">Conference games only</option><option value="d1">Division I opponents only</option></select></label>
+    </section>
+    <p id="statusMessage" role="status" aria-live="polite">Loading NCAA boxscores…</p>
+    <p id="coverageMessage" class="coverage" role="status"></p>
+    <section class="controls chart-controls" aria-label="Chart controls">
+      <label for="statSelect">Stat</label><select id="statSelect" disabled></select>
+      <label for="chartTeamSelect">Team</label><select id="chartTeamSelect" disabled></select>
+      <label for="modeSelect">View</label><select id="modeSelect"><option value="Differential">Differential</option><option value="Total">Total</option></select>
+    </section>
+    <section class="chart-card" aria-label="Team boxscore trends"><div id="teamTrendChart" role="img" aria-label="Game-by-game team statistics; use the table below for numerical data."></div><div id="mobileLegend" hidden aria-label="Toggle chart teams"></div><p id="chartMessage"></p></section>
+    <section class="query-card">
+      <h2>Team Query Tool</h2><p class="helper">Uses the conference, tier, and game filters above. Add conditions to find games that match all of them, then expand a team to see its games.</p>
+      <div class="query-controls">
+        <label class="sr-only" for="queryTeamSelect">Query team</label><select id="queryTeamSelect" disabled></select>
+        <label class="sr-only" for="queryStatTypeSelect">Stat side</label><select id="queryStatTypeSelect"><option value="self">Team Stats</option><option value="opp">Opponent Stats</option></select>
+        <label class="sr-only" for="queryStatSelect">Query stat</label><select id="queryStatSelect" disabled></select>
+        <label class="sr-only" for="queryOperatorSelect">Comparison</label><select id="queryOperatorSelect"><option value="&lt;">under</option><option value="&lt;=">under or equal</option><option value="&gt;">over</option><option value="&gt;=">over or equal</option><option value="==">equal to</option></select>
+        <label class="sr-only" for="queryValueInput">Value</label><input id="queryValueInput" type="number" step="any" placeholder="Value">
+        <button id="addConditionBtn" disabled>Add Condition</button><button id="runQueryBtn" disabled>Run Query</button><button id="clearQueryBtn">Clear</button><button id="downloadBtn" disabled>Download matches</button>
+      </div>
+      <div id="queryFeedback" role="status" aria-live="polite"></div>
+      <div id="activeConditions"></div><div id="queryResults" aria-live="polite"></div>
+    </section>
+    <details class="method-card"><summary>Data &amp; grouping notes</summary>
+      <p>Final boxscores from ESPN, refreshed daily by GitHub Actions. Season labels use the ending year. Dates are in US Eastern time. Conference membership comes from the selected season’s standings, including realignment.</p>
+      <p>Power 5 = ACC, Big 12, Big East, Big Ten, SEC. Power 6 adds Pac-12. Mid major = A-10, American, Big West, C-USA, Ivy, MAC, Missouri Valley, Mountain West, Pac-12 (in Power 5 mode), Sun Belt, WCC. Remaining Division I conferences are grouped as low major. These are editable dashboard categories, not official NCAA classifications or the strength ratings pictured in the reference.</p>
+      <p>Differential = team value minus its opponent’s value in the same game. Shooting differentials are percentage points. Legend averages use games with available values. Missing statistics stay blank and do not match query conditions; zero shooting attempts have no percentage. Bench points are calculated only when player scoring reconciles with the team score.</p>
+      <p>Games against lower divisions remain in a D-I team’s schedule, with the opposing boxscore available for comparison. Only D-I teams appear in the filters. No payroll data is included.</p>
+      <p><a href="https://www.espn.com/mens-college-basketball/scoreboard">ESPN source</a> · <a href="https://github.com/Ztillz/cebl-boxscore-tracker">Original CEBL interface</a> · <a href="https://github.com/Ztillz/ncaa-boxscore-tracker/tree/main/data/processed">CSV datasets</a></p>
+    </details>
+  </main>
+</body>
+</html>

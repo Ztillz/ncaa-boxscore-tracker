@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>NCAA Game Detail</title>
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script src="./vendor/plotly.min.js"></script>
+
+</head>
+
+<body>
+  <header class="main-header"><div>
+    <h1 id="gameTitle">Game Detail</h1>
+    <p id="gameSubtitle"></p>
+</div><a class="dashboard-nav-link" href="./">Analytics</a></header>
+
+  <main>
+    <section class="chart-card game-card">
+      <h2>Team Stat Comparison</h2>
+      <div id="gameTeamChart"></div>
+    </section>
+
+    <section class="chart-card game-card">
+      <h2>Player Scoring</h2>
+      <div id="gamePlayerChart"></div>
+    </section>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
