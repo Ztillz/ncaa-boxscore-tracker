@@ -58014,6 +58014,7 @@ game_id,season,game_date,team_id,team_name,player_id,player_name,starter,minutes
 401909692,2027,2026-12-21,150,Duke Blue Devils,5176309,Drew Scharnowski,False,9,0.0
 401909692,2027,2026-12-21,150,Duke Blue Devils,5144150,Sebastian Wilkins,False,20,8.0
 401909692,2027,2026-12-21,150,Duke Blue Devils,5287512,Bryson Howard,False,17,9.0
+401909692,2027,2026-12-21,150,Duke Blue Devils,5176286,Jacob Theodosiou,False,0,0.0
 401909692,2027,2026-12-21,150,Duke Blue Devils,5144476,Deron Rippey Jr.,False,5,3.0
 401909692,2027,2026-12-21,150,Duke Blue Devils,4711256,Caleb Foster,False,17,0.0
 401909692,2027,2026-12-21,2641,Texas Tech Red Raiders,5241667,Jamichael Stillwell,True,18,2.0
@@ -59017,8 +59018,8 @@ game_id,season,game_date,team_id,team_name,player_id,player_name,starter,minutes
 401917910,2027,2026-12-21,2511,Queens University Royals,5176801,Avantae Parker,False,22,9.0
 401917910,2027,2026-12-21,2511,Queens University Royals,5243245,Dante Kearse,False,14,6.0
 401917910,2027,2026-12-21,2511,Queens University Royals,5196932,Isaiah Henry,False,19,4.0
-401917910,2027,2026-12-21,2698,West Georgia Wolves,5240033,Kenneth Chime,True,36,15.0
-401917910,2027,2026-12-21,2698,West Georgia Wolves,5460814,Aleix Sempere,True,33,11.0
+401917910,2027,2026-12-21,2698,West Georgia Wolves,5240033,Kenneth Chime,True,36,14.0
+401917910,2027,2026-12-21,2698,West Georgia Wolves,5460814,Aleix Sempere,True,33,12.0
 401917910,2027,2026-12-21,2698,West Georgia Wolves,5243093,Justin Redmond,True,36,13.0
 401917910,2027,2026-12-21,2698,West Georgia Wolves,5241000,Chas Lewless,True,31,27.0
 401917910,2027,2026-12-21,2698,West Georgia Wolves,5105972,Lou Hutchinson III,True,27,16.0
@@ -59180,7 +59181,7 @@ game_id,season,game_date,team_id,team_name,player_id,player_name,starter,minutes
 401929194,2027,2026-12-21,167,New Mexico Lobos,5254340,Uriah Tenette,True,28,10.0
 401929194,2027,2026-12-21,167,New Mexico Lobos,5254338,Jake Hall,True,38,25.0
 401929194,2027,2026-12-21,167,New Mexico Lobos,5461296,Benjamin Schuch,False,16,3.0
-401929194,2027,2026-12-21,167,New Mexico Lobos,5461294,Federico Grani,False,4,0.0
+401929194,2027,2026-12-21,167,New Mexico Lobos,5461294,Federico Grani,False,3,0.0
 401929194,2027,2026-12-21,167,New Mexico Lobos,5461293,Dax Hall,False,17,7.0
 401929194,2027,2026-12-21,167,New Mexico Lobos,5313048,Hudson Mayes,False,25,17.0
 401929194,2027,2026-12-21,167,New Mexico Lobos,4684163,Chris Howell,False,14,0.0
@@ -59190,7 +59191,7 @@ game_id,season,game_date,team_id,team_name,player_id,player_name,starter,minutes
 401929194,2027,2026-12-21,204,Oregon State Beavers,5175011,Josiah Lake II,True,38,15.0
 401929194,2027,2026-12-21,204,Oregon State Beavers,5101672,Daniel Freitag,True,26,12.0
 401929194,2027,2026-12-21,204,Oregon State Beavers,5311993,Peteris Pinnis,False,10,2.0
-401929194,2027,2026-12-21,204,Oregon State Beavers,5460816,Jemai Lake,False,4,0.0
+401929194,2027,2026-12-21,204,Oregon State Beavers,5460816,Jemai Lake,False,3,0.0
 401929194,2027,2026-12-21,204,Oregon State Beavers,5175069,Chris Johnson,False,22,10.0
 401929194,2027,2026-12-21,204,Oregon State Beavers,5101799,Legend Smiley,False,34,16.0
 401928810,2027,2026-12-21,2739,Green Bay Phoenix,5314499,Isaiah Sutherland,True,37,12.0
@@ -59316,9 +59317,10 @@ game_id,season,game_date,team_id,team_name,player_id,player_name,starter,minutes
 401909805,2027,2026-12-21,2306,Kansas State Wildcats,5093403,Isaiah Abraham,True,13,4.0
 401909805,2027,2026-12-21,2306,Kansas State Wildcats,5103590,Brandon Rechsteiner,True,30,14.0
 401909805,2027,2026-12-21,2306,Kansas State Wildcats,4712846,Jaden Schutt,True,29,5.0
+401909805,2027,2026-12-21,2306,Kansas State Wildcats,5457340,Nash Stark,False,1,0.0
 401909805,2027,2026-12-21,2306,Kansas State Wildcats,5457339,Devin Hutcherson,False,3,3.0
 401909805,2027,2026-12-21,2306,Kansas State Wildcats,5239600,Dez Lindsay,False,14,8.0
-401909805,2027,2026-12-21,2306,Kansas State Wildcats,5152658,Pape N'Diaye,False,5,0.0
+401909805,2027,2026-12-21,2306,Kansas State Wildcats,5152658,Pape N'Diaye,False,4,0.0
 401909805,2027,2026-12-21,2306,Kansas State Wildcats,5061598,JT Rock,False,12,12.0
 401909805,2027,2026-12-21,2306,Kansas State Wildcats,5457338,Jaylen Alexander,False,21,1.0
 401909805,2027,2026-12-21,2306,Kansas State Wildcats,5311923,Andrej Kostic,False,8,2.0
