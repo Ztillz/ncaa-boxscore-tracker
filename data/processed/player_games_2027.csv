@@ -66317,3 +66317,258 @@ game_id,season,game_date,team_id,team_name,player_id,player_name,starter,minutes
 401913427,2027,2026-12-31,70,Idaho Vandals,5455824,Zuby Toms,False,2,3.0
 401913427,2027,2026-12-31,70,Idaho Vandals,5455820,Brady Kennison,False,15,0.0
 401913427,2027,2026-12-31,70,Idaho Vandals,5241414,Ryan Lafferty,False,16,2.0
+401929294,2027,2027-01-01,224,Westminster (UT) Griffins,5469706,George McConkie,True,17,3.0
+401929294,2027,2027-01-01,224,Westminster (UT) Griffins,5241960,Christopher Cox,True,26,6.0
+401929294,2027,2027-01-01,224,Westminster (UT) Griffins,5479543,Janne Müller,True,25,8.0
+401929294,2027,2027-01-01,224,Westminster (UT) Griffins,5469704,Jacob Pleyer,True,21,3.0
+401929294,2027,2027-01-01,224,Westminster (UT) Griffins,5176419,Quentin Meza,True,31,3.0
+401929294,2027,2027-01-01,224,Westminster (UT) Griffins,5469712,Paul Beattie,False,4,0.0
+401929294,2027,2027-01-01,224,Westminster (UT) Griffins,5469709,Lukas Sorenson,False,8,4.0
+401929294,2027,2027-01-01,224,Westminster (UT) Griffins,5469705,Patrick Anamali,False,25,14.0
+401929294,2027,2027-01-01,224,Westminster (UT) Griffins,5316306,Mitch Jeppesen,False,4,4.0
+401929294,2027,2027-01-01,224,Westminster (UT) Griffins,5469703,Cash Rice,False,5,0.0
+401929294,2027,2027-01-01,224,Westminster (UT) Griffins,5241379,Jake Nadauld,False,28,12.0
+401929294,2027,2027-01-01,224,Westminster (UT) Griffins,5240507,Brady Smith,False,6,0.0
+401929294,2027,2027-01-01,328,Utah State Aggies,5241409,Will Hornseth,True,23,16.0
+401929294,2027,2027-01-01,328,Utah State Aggies,5176273,Karson Templin,True,24,11.0
+401929294,2027,2027-01-01,328,Utah State Aggies,5177215,Solomon Callaghan,True,15,2.0
+401929294,2027,2027-01-01,328,Utah State Aggies,5107864,Mason Falslev,True,35,15.0
+401929294,2027,2027-01-01,328,Utah State Aggies,5105464,Dallin Hall,True,31,10.0
+401929294,2027,2027-01-01,328,Utah State Aggies,5152734,Kingston Tosi,False,22,11.0
+401929294,2027,2027-01-01,328,Utah State Aggies,5460877,Sean Felts,False,8,6.0
+401929294,2027,2027-01-01,328,Utah State Aggies,5460876,Ace Reiser,False,5,3.0
+401929294,2027,2027-01-01,328,Utah State Aggies,5460875,Jordan Boyd,False,3,0.0
+401929294,2027,2027-01-01,328,Utah State Aggies,5144136,Brayden Boe,False,25,11.0
+401929294,2027,2027-01-01,328,Utah State Aggies,5060724,AJ Bates,False,9,2.0
+401924865,2027,2027-01-01,2612,Saint Peter's Peacocks,5464872,Jordan Mathews,True,8,2.0
+401924865,2027,2027-01-01,2612,Saint Peter's Peacocks,4713885,Trey Patterson,True,38,12.0
+401924865,2027,2027-01-01,2612,Saint Peter's Peacocks,5248579,Ken Walker,True,12,3.0
+401924865,2027,2027-01-01,2612,Saint Peter's Peacocks,5176179,Shaedon Simpson,True,28,0.0
+401924865,2027,2027-01-01,2612,Saint Peter's Peacocks,5106667,Elijah Perkins,True,22,6.0
+401924865,2027,2027-01-01,2612,Saint Peter's Peacocks,4848641,Xavier Thomas,False,34,10.0
+401924865,2027,2027-01-01,2612,Saint Peter's Peacocks,4683783,Akil Watson,False,19,8.0
+401924865,2027,2027-01-01,2612,Saint Peter's Peacocks,5176176,Bryce Eaton,False,33,17.0
+401924865,2027,2027-01-01,2612,Saint Peter's Peacocks,4895759,Bryson Wilson,False,6,2.0
+401924865,2027,2027-01-01,2514,Quinnipiac Bobcats,5311863,Nas Hart,True,22,2.0
+401924865,2027,2027-01-01,2514,Quinnipiac Bobcats,5311609,Keith McKnight,True,36,18.0
+401924865,2027,2027-01-01,2514,Quinnipiac Bobcats,5455070,Tayeshawn Cunningham-Pemberton,True,35,23.0
+401924865,2027,2027-01-01,2514,Quinnipiac Bobcats,5455068,Lucas Sekasi,True,35,3.0
+401924865,2027,2027-01-01,2514,Quinnipiac Bobcats,5239648,Nate Guerengomba,True,17,0.0
+401924865,2027,2027-01-01,2514,Quinnipiac Bobcats,5455071,Ali Diouf,False,5,0.0
+401924865,2027,2027-01-01,2514,Quinnipiac Bobcats,5240370,Holden Pierre-Louis,False,13,2.0
+401924865,2027,2027-01-01,2514,Quinnipiac Bobcats,5311607,Tai Turnage,False,25,12.0
+401924865,2027,2027-01-01,2514,Quinnipiac Bobcats,4897963,Mike Parrotta,False,12,1.0
+401924849,2027,2027-01-01,315,Niagara Purple Eagles,5455047,Fidel Rotta,True,19,11.0
+401924849,2027,2027-01-01,315,Niagara Purple Eagles,5455051,Samuele Miccoli,True,32,9.0
+401924849,2027,2027-01-01,315,Niagara Purple Eagles,5455046,Ruey Ruey,True,33,15.0
+401924849,2027,2027-01-01,315,Niagara Purple Eagles,5315578,Bastien Rieber,True,29,5.0
+401924849,2027,2027-01-01,315,Niagara Purple Eagles,5106806,Logan Woods,True,34,14.0
+401924849,2027,2027-01-01,315,Niagara Purple Eagles,5455050,Brian Angeletti,False,2,0.0
+401924849,2027,2027-01-01,315,Niagara Purple Eagles,5455048,Noah Slingerland,False,18,10.0
+401924849,2027,2027-01-01,315,Niagara Purple Eagles,5313195,Vukasin Todorovic,False,2,0.0
+401924849,2027,2027-01-01,315,Niagara Purple Eagles,5314625,Tae Blackshear,False,8,0.0
+401924849,2027,2027-01-01,315,Niagara Purple Eagles,5108150,Cole Farrell,False,23,8.0
+401924849,2027,2027-01-01,2529,Sacred Heart Pioneers,5455079,Kedrick Curtis,True,37,20.0
+401924849,2027,2027-01-01,2529,Sacred Heart Pioneers,5239673,Jaylen Robinson,True,32,14.0
+401924849,2027,2027-01-01,2529,Sacred Heart Pioneers,5144128,Abdou Yadd,True,22,16.0
+401924849,2027,2027-01-01,2529,Sacred Heart Pioneers,5243020,Jaden Slaughter,True,33,16.0
+401924849,2027,2027-01-01,2529,Sacred Heart Pioneers,4897700,Griffin Barrouk,True,22,5.0
+401924849,2027,2027-01-01,2529,Sacred Heart Pioneers,5312135,Mooda Gittens,False,16,7.0
+401924849,2027,2027-01-01,2529,Sacred Heart Pioneers,5242906,Samson Reilly,False,26,11.0
+401924849,2027,2027-01-01,2529,Sacred Heart Pioneers,5241496,Jojo Wallace,False,12,0.0
+401924783,2027,2027-01-01,2771,Merrimack Warriors,5314299,Jacob Moore,True,29,3.0
+401924783,2027,2027-01-01,2771,Merrimack Warriors,5177298,Todd Brogna,True,38,10.0
+401924783,2027,2027-01-01,2771,Merrimack Warriors,5455035,Ayden Johnson,True,34,18.0
+401924783,2027,2027-01-01,2771,Merrimack Warriors,5106208,AJ Lesburt Jr.,True,38,16.0
+401924783,2027,2027-01-01,2771,Merrimack Warriors,5105596,Denver Anglin,True,33,12.0
+401924783,2027,2027-01-01,2771,Merrimack Warriors,5177286,Elijah Wilborn,False,11,6.0
+401924783,2027,2027-01-01,2771,Merrimack Warriors,5112602,Jeremiah Anderson,False,17,7.0
+401924783,2027,2027-01-01,2363,Manhattan Jaspers,5455025,Novak Manojlovic,True,23,2.0
+401924783,2027,2027-01-01,2363,Manhattan Jaspers,4433038,Liam McChesney,True,29,17.0
+401924783,2027,2027-01-01,2363,Manhattan Jaspers,5311763,Quron Elliott,True,31,12.0
+401924783,2027,2027-01-01,2363,Manhattan Jaspers,5241633,Ben Tweedy,True,33,5.0
+401924783,2027,2027-01-01,2363,Manhattan Jaspers,5106680,Josiah Sabino,True,28,6.0
+401924783,2027,2027-01-01,2363,Manhattan Jaspers,5455021,Isaac Johnson,False,5,1.0
+401924783,2027,2027-01-01,2363,Manhattan Jaspers,5465511,Ben Pearce,False,27,12.0
+401924783,2027,2027-01-01,2363,Manhattan Jaspers,5455024,Anthony Pacciarelli,False,24,13.0
+401924783,2027,2027-01-01,2363,Manhattan Jaspers,5455022,DaSean Lewis,False,0,0.0
+401924034,2027,2027-01-01,2427,UNC Asheville Bulldogs,5241247,Daniel Thomas,True,37,14.0
+401924034,2027,2027-01-01,2427,UNC Asheville Bulldogs,5174639,Abou Magassa,True,24,3.0
+401924034,2027,2027-01-01,2427,UNC Asheville Bulldogs,5313720,Ja'Corey Lipkins,True,17,0.0
+401924034,2027,2027-01-01,2427,UNC Asheville Bulldogs,5313668,Jermaurhiyun Anderson,True,25,6.0
+401924034,2027,2027-01-01,2427,UNC Asheville Bulldogs,5242992,Jaylon Johnson,True,27,10.0
+401924034,2027,2027-01-01,2427,UNC Asheville Bulldogs,5313542,Myles Mayfield,False,18,2.0
+401924034,2027,2027-01-01,2427,UNC Asheville Bulldogs,5312451,Khayri Dunn,False,19,12.0
+401924034,2027,2027-01-01,2427,UNC Asheville Bulldogs,5175677,Kelcy Phipps,False,11,2.0
+401924034,2027,2027-01-01,2427,UNC Asheville Bulldogs,5174622,Connor Dubsky,False,22,19.0
+401924034,2027,2027-01-01,2908,South Carolina Upstate Spartans,5459890,Derek Edmond,True,30,5.0
+401924034,2027,2027-01-01,2908,South Carolina Upstate Spartans,5113182,David Tubek,True,29,21.0
+401924034,2027,2027-01-01,2908,South Carolina Upstate Spartans,5106611,Miles Webb,True,23,4.0
+401924034,2027,2027-01-01,2908,South Carolina Upstate Spartans,5459887,Jalyn Patterson,True,15,5.0
+401924034,2027,2027-01-01,2908,South Carolina Upstate Spartans,5325085,Ries Naugle,True,25,8.0
+401924034,2027,2027-01-01,2908,South Carolina Upstate Spartans,5314614,Alessandro Perotti,False,18,11.0
+401924034,2027,2027-01-01,2908,South Carolina Upstate Spartans,5313529,Coen Collier,False,10,4.0
+401924034,2027,2027-01-01,2908,South Carolina Upstate Spartans,5313175,Waqo Tessema,False,30,14.0
+401924034,2027,2027-01-01,2908,South Carolina Upstate Spartans,5176711,Amont'e Allen-Johnson,False,20,4.0
+401924032,2027,2027-01-01,2241,Gardner-Webb Runnin' Bulldogs,5180962,Mikhail Pocknett,True,15,10.0
+401924032,2027,2027-01-01,2241,Gardner-Webb Runnin' Bulldogs,5311610,Sam Nosakhare,True,26,0.0
+401924032,2027,2027-01-01,2241,Gardner-Webb Runnin' Bulldogs,5456898,Rue Wells,True,18,5.0
+401924032,2027,2027-01-01,2241,Gardner-Webb Runnin' Bulldogs,5456896,DJ Daniel,True,10,0.0
+401924032,2027,2027-01-01,2241,Gardner-Webb Runnin' Bulldogs,5316030,Seth Brown,True,31,18.0
+401924032,2027,2027-01-01,2241,Gardner-Webb Runnin' Bulldogs,4870563,Jackson Skipper,False,28,15.0
+401924032,2027,2027-01-01,2241,Gardner-Webb Runnin' Bulldogs,5456901,Brave Rutsindura,False,12,3.0
+401924032,2027,2027-01-01,2241,Gardner-Webb Runnin' Bulldogs,5456899,David Gaymon,False,22,12.0
+401924032,2027,2027-01-01,2241,Gardner-Webb Runnin' Bulldogs,5313453,Jamias Ferere,False,14,4.0
+401924032,2027,2027-01-01,2241,Gardner-Webb Runnin' Bulldogs,5177284,Ace Talbert,False,24,5.0
+401924032,2027,2027-01-01,2737,Winthrop Eagles,5241647,George Natsvlishvili,True,26,22.0
+401924032,2027,2027-01-01,2737,Winthrop Eagles,5313454,Spence Sims,True,22,12.0
+401924032,2027,2027-01-01,2737,Winthrop Eagles,5313182,Keshawn Fisher,True,19,6.0
+401924032,2027,2027-01-01,2737,Winthrop Eagles,5239785,Micah Davis,True,28,10.0
+401924032,2027,2027-01-01,2737,Winthrop Eagles,5239628,Seifeldin Hendawy,True,31,16.0
+401924032,2027,2027-01-01,2737,Winthrop Eagles,5459920,Tee Harris Jr.,False,1,0.0
+401924032,2027,2027-01-01,2737,Winthrop Eagles,5459917,Joel Cwik,False,15,0.0
+401924032,2027,2027-01-01,2737,Winthrop Eagles,5459921,Kyle Morgan,False,26,14.0
+401924032,2027,2027-01-01,2737,Winthrop Eagles,5459919,Eesher Singh Sarai,False,14,4.0
+401924032,2027,2027-01-01,2737,Winthrop Eagles,5314757,Anthony Smith III,False,18,6.0
+401920284,2027,2027-01-01,2099,Canisius Golden Griffins,5243252,Clinton Efinda,True,32,14.0
+401920284,2027,2027-01-01,2099,Canisius Golden Griffins,5177253,Nate Fouts,True,33,11.0
+401920284,2027,2027-01-01,2099,Canisius Golden Griffins,5176268,Preist Ryan,True,34,2.0
+401920284,2027,2027-01-01,2099,Canisius Golden Griffins,5254207,Michael Wilson Jr.,True,33,14.0
+401920284,2027,2027-01-01,2099,Canisius Golden Griffins,5107219,Vinny Sigona,True,32,8.0
+401920284,2027,2027-01-01,2099,Canisius Golden Griffins,5240688,Nate Deer,False,7,2.0
+401920284,2027,2027-01-01,2099,Canisius Golden Griffins,5455003,Dorsett Mulcahy,False,1,0.0
+401920284,2027,2027-01-01,2099,Canisius Golden Griffins,5454999,Alex Mack,False,8,3.0
+401920284,2027,2027-01-01,2099,Canisius Golden Griffins,5316248,Will Fowler,False,9,0.0
+401920284,2027,2027-01-01,2099,Canisius Golden Griffins,5314732,Demarris Winters,False,11,0.0
+401920284,2027,2027-01-01,2368,Marist Red Foxes,5455027,Edward Onyia,True,27,5.0
+401920284,2027,2027-01-01,2368,Marist Red Foxes,5314854,Jordan Gabriel,True,29,9.0
+401920284,2027,2027-01-01,2368,Marist Red Foxes,5455029,Dywane Chess,True,31,23.0
+401920284,2027,2027-01-01,2368,Marist Red Foxes,5242619,Jadin Collins-Roberts,True,31,17.0
+401920284,2027,2027-01-01,2368,Marist Red Foxes,5174630,Jack Graham,True,31,7.0
+401920284,2027,2027-01-01,2368,Marist Red Foxes,5279252,Myles Parker,False,20,16.0
+401920284,2027,2027-01-01,2368,Marist Red Foxes,5455030,Logan Franz,False,2,0.0
+401920284,2027,2027-01-01,2368,Marist Red Foxes,5455033,Drew Diaz,False,2,0.0
+401920284,2027,2027-01-01,2368,Marist Red Foxes,5455031,Brady MacAdams,False,6,0.0
+401920284,2027,2027-01-01,2368,Marist Red Foxes,5455028,Brandon Arnold,False,9,2.0
+401920284,2027,2027-01-01,2368,Marist Red Foxes,5455026,Cameron Sweeney,False,12,3.0
+401921197,2027,2027-01-01,314,Iona Gaels,5314484,Aiden Disu,True,9,5.0
+401921197,2027,2027-01-01,314,Iona Gaels,5174851,Keyshawn Mitchell,True,26,7.0
+401921197,2027,2027-01-01,314,Iona Gaels,5107259,Luke Jungers,True,11,3.0
+401921197,2027,2027-01-01,314,Iona Gaels,5455012,Nathan Kirk,True,22,7.0
+401921197,2027,2027-01-01,314,Iona Gaels,5239624,Kevon Vanderhorst,True,33,11.0
+401921197,2027,2027-01-01,314,Iona Gaels,5311752,Alliou Fall,False,22,5.0
+401921197,2027,2027-01-01,314,Iona Gaels,5311751,Ore Odutayo,False,4,0.0
+401921197,2027,2027-01-01,314,Iona Gaels,5107197,Sadiku Ibine Ayo,False,22,10.0
+401921197,2027,2027-01-01,314,Iona Gaels,5313170,Martin Kheil,False,22,6.0
+401921197,2027,2027-01-01,314,Iona Gaels,5109787,Kosy Akametu,False,29,17.0
+401921197,2027,2027-01-01,2561,Siena Saints,5455090,Pace Prosser,True,38,13.0
+401921197,2027,2027-01-01,2561,Siena Saints,5455089,Tim Ibukunoluwa,True,38,19.0
+401921197,2027,2027-01-01,2561,Siena Saints,5455086,Trent Egbiremolen,True,38,16.0
+401921197,2027,2027-01-01,2561,Siena Saints,5107811,Brendan Coyle,True,29,17.0
+401921197,2027,2027-01-01,2561,Siena Saints,4685660,Reid Ducharme,True,35,19.0
+401921197,2027,2027-01-01,2561,Siena Saints,5455088,Andres Amon,False,2,0.0
+401921197,2027,2027-01-01,2561,Siena Saints,5455085,Parrish Edmond Jr.,False,5,0.0
+401921197,2027,2027-01-01,2561,Siena Saints,5314194,Owen Schlager,False,3,0.0
+401921197,2027,2027-01-01,2561,Siena Saints,5176530,Tan Yildizoglu,False,12,0.0
+401924033,2027,2027-01-01,2506,Presbyterian Blue Hose,5241605,Chidi Chiakwelu,True,22,6.0
+401924033,2027,2027-01-01,2506,Presbyterian Blue Hose,5107524,Jaylen Peterson,True,32,21.0
+401924033,2027,2027-01-01,2506,Presbyterian Blue Hose,5242608,Erik Taylor,True,28,5.0
+401924033,2027,2027-01-01,2506,Presbyterian Blue Hose,5241606,Triston Wilson,True,32,14.0
+401924033,2027,2027-01-01,2506,Presbyterian Blue Hose,5175672,Carl Parrish,True,40,10.0
+401924033,2027,2027-01-01,2506,Presbyterian Blue Hose,5459884,Langston Hackworth,False,3,0.0
+401924033,2027,2027-01-01,2506,Presbyterian Blue Hose,5459881,EJ Smith,False,12,2.0
+401924033,2027,2027-01-01,2506,Presbyterian Blue Hose,5313515,Amare Anderson,False,0,0.0
+401924033,2027,2027-01-01,2506,Presbyterian Blue Hose,5241604,Khalon Hudson,False,11,2.0
+401924033,2027,2027-01-01,2506,Presbyterian Blue Hose,5241602,Iverson King,False,20,9.0
+401924033,2027,2027-01-01,2515,Radford Highlanders,5241428,Cameron Jackson,True,26,8.0
+401924033,2027,2027-01-01,2515,Radford Highlanders,5312890,Ja'Corey Robinson,True,29,23.0
+401924033,2027,2027-01-01,2515,Radford Highlanders,5290629,Mathieu Grujicic,True,25,2.0
+401924033,2027,2027-01-01,2515,Radford Highlanders,5261274,Kolier Pruett,True,28,11.0
+401924033,2027,2027-01-01,2515,Radford Highlanders,4845379,Tristan Gross,True,36,10.0
+401924033,2027,2027-01-01,2515,Radford Highlanders,5242622,Parby Kabamba,False,19,8.0
+401924033,2027,2027-01-01,2515,Radford Highlanders,5313522,Gabriel Ferreira,False,1,0.0
+401924033,2027,2027-01-01,2515,Radford Highlanders,5313523,Warren Keel Jr.,False,27,15.0
+401924033,2027,2027-01-01,2515,Radford Highlanders,5214525,Jordyn Kee,False,9,0.0
+401922526,2027,2027-01-01,2181,Drake Bulldogs,5314643,Gabe Oldham,True,34,12.0
+401922526,2027,2027-01-01,2181,Drake Bulldogs,5314326,Jon Carroll,True,37,10.0
+401922526,2027,2027-01-01,2181,Drake Bulldogs,5313656,Dre Kindell,True,31,10.0
+401922526,2027,2027-01-01,2181,Drake Bulldogs,5241452,Owen Larson,True,27,11.0
+401922526,2027,2027-01-01,2181,Drake Bulldogs,5176347,Eli Shetlar,True,17,3.0
+401922526,2027,2027-01-01,2181,Drake Bulldogs,5460128,Justin Burns,False,9,6.0
+401922526,2027,2027-01-01,2181,Drake Bulldogs,5313838,Bryson Bahl,False,17,7.0
+401922526,2027,2027-01-01,2181,Drake Bulldogs,5313837,LJ Rush,False,0,0.0
+401922526,2027,2027-01-01,2181,Drake Bulldogs,5210836,Dothan Ijadimbola,False,1,0.0
+401922526,2027,2027-01-01,2181,Drake Bulldogs,5107963,Andrew Alia,False,27,8.0
+401922526,2027,2027-01-01,93,Murray State Racers,5176311,Brigham Rogers,True,23,5.0
+401922526,2027,2027-01-01,93,Murray State Racers,5460757,Talis Soulhac,True,19,2.0
+401922526,2027,2027-01-01,93,Murray State Racers,5313873,Roman Domon,True,37,41.0
+401922526,2027,2027-01-01,93,Murray State Racers,5313872,Brayden Shorter,True,22,6.0
+401922526,2027,2027-01-01,93,Murray State Racers,5313870,Lachlan Crate,True,16,8.0
+401922526,2027,2027-01-01,93,Murray State Racers,5460759,Jonas Boulefaa,False,17,12.0
+401922526,2027,2027-01-01,93,Murray State Racers,5460758,Pavle Nikolic,False,13,3.0
+401922526,2027,2027-01-01,93,Murray State Racers,5313871,Dillon Butler,False,1,0.0
+401922526,2027,2027-01-01,93,Murray State Racers,5313868,Mathis Courbon,False,4,0.0
+401922526,2027,2027-01-01,93,Murray State Racers,5105578,Ben Shtolzberg,False,9,0.0
+401922526,2027,2027-01-01,93,Murray State Racers,5101808,Kaden Magwood,False,18,7.0
+401922526,2027,2027-01-01,93,Murray State Racers,4685650,Christian Jones,False,20,4.0
+401922526,2027,2027-01-01,93,Murray State Racers,5237343,Navon Shabazz,False,1,0.0
+401924031,2027,2027-01-01,2127,Charleston Southern Buccaneers,5175655,Lase Olalere,True,24,6.0
+401924031,2027,2027-01-01,2127,Charleston Southern Buccaneers,5456895,DJ Hubbard,True,39,18.0
+401924031,2027,2027-01-01,2127,Charleston Southern Buccaneers,5456892,Anthony Ruffolo,True,40,33.0
+401924031,2027,2027-01-01,2127,Charleston Southern Buccaneers,5456891,Jackson Crawford,True,33,5.0
+401924031,2027,2027-01-01,2127,Charleston Southern Buccaneers,5313449,Jacob Taylor,True,37,3.0
+401924031,2027,2027-01-01,2127,Charleston Southern Buccaneers,5174617,Mathok Majok,False,15,10.0
+401924031,2027,2027-01-01,2127,Charleston Southern Buccaneers,5316315,Jefferson McLamb,False,12,0.0
+401924031,2027,2027-01-01,2344,Longwood Lancers,5311860,Lazar Milosevic,True,26,11.0
+401924031,2027,2027-01-01,2344,Longwood Lancers,5313634,MJ Williams,True,29,4.0
+401924031,2027,2027-01-01,2344,Longwood Lancers,5311524,Abu Yarmah,True,15,5.0
+401924031,2027,2027-01-01,2344,Longwood Lancers,5175669,Jaylen Benard,True,32,23.0
+401924031,2027,2027-01-01,2344,Longwood Lancers,5106039,Alphonzo Billups III,True,38,9.0
+401924031,2027,2027-01-01,2344,Longwood Lancers,5313509,Isaiah Kalala,False,2,0.0
+401924031,2027,2027-01-01,2344,Longwood Lancers,5061602,Kany Musungay,False,10,3.0
+401924031,2027,2027-01-01,2344,Longwood Lancers,5456902,Jorke Aav,False,24,5.0
+401924031,2027,2027-01-01,2344,Longwood Lancers,5314168,TJ Robinson,False,21,11.0
+401924031,2027,2027-01-01,2344,Longwood Lancers,5239824,Ben Wesson,False,3,0.0
+401922527,2027,2027-01-01,82,UIC Flames,5461334,DJ Hudson,True,17,2.0
+401922527,2027,2027-01-01,82,UIC Flames,5313879,Rashund Washington Jr.,True,33,14.0
+401922527,2027,2027-01-01,82,UIC Flames,5175146,Mekhi Lowery,True,31,10.0
+401922527,2027,2027-01-01,82,UIC Flames,5105633,Benny Gealer,True,34,26.0
+401922527,2027,2027-01-01,82,UIC Flames,4845387,Gabe Cupps,True,23,2.0
+401922527,2027,2027-01-01,82,UIC Flames,5313878,Nano Barrantes,False,5,0.0
+401922527,2027,2027-01-01,82,UIC Flames,5176401,Lucas Scroggins,False,11,4.0
+401922527,2027,2027-01-01,82,UIC Flames,5174452,Jayce Nathaniel,False,16,2.0
+401922527,2027,2027-01-01,82,UIC Flames,5313880,Andy Johnson,False,17,2.0
+401922527,2027,2027-01-01,82,UIC Flames,5177126,Ahmad Henderson II,False,13,4.0
+401922527,2027,2027-01-01,2057,Belmont Bruins,5241333,Eoin Dillon,True,25,10.0
+401922527,2027,2027-01-01,2057,Belmont Bruins,5312059,Vincent Neugebauer,True,28,14.0
+401922527,2027,2027-01-01,2057,Belmont Bruins,5313821,Matthew Zobrist,True,28,6.0
+401922527,2027,2027-01-01,2057,Belmont Bruins,5255092,Jack Smiley,True,34,13.0
+401922527,2027,2027-01-01,2057,Belmont Bruins,5241334,Jabez Jenkins,True,27,13.0
+401922527,2027,2027-01-01,2057,Belmont Bruins,5460111,Charlie Gersmehl,False,11,9.0
+401922527,2027,2027-01-01,2057,Belmont Bruins,5103584,Kayden Fish,False,3,0.0
+401922527,2027,2027-01-01,2057,Belmont Bruins,5460108,Ethan Sage,False,15,1.0
+401922527,2027,2027-01-01,2057,Belmont Bruins,5311836,Aleksa Ristic,False,14,3.0
+401922527,2027,2027-01-01,2057,Belmont Bruins,4873154,Cooper Haynes,False,15,9.0
+401924768,2027,2027-01-01,2217,Fairfield Stags,5177111,Peyton Smith,True,26,9.0
+401924768,2027,2027-01-01,2217,Fairfield Stags,5455005,Jah Hatchett,True,29,12.0
+401924768,2027,2027-01-01,2217,Fairfield Stags,5311735,Declan Wucherpfennig,True,34,16.0
+401924768,2027,2027-01-01,2217,Fairfield Stags,5311733,Halon Rawlins,True,21,10.0
+401924768,2027,2027-01-01,2217,Fairfield Stags,5311732,Tony Williams,True,37,16.0
+401924768,2027,2027-01-01,2217,Fairfield Stags,5331072,Brayden Jones,False,2,0.0
+401924768,2027,2027-01-01,2217,Fairfield Stags,5241486,Isaac Munkadi,False,2,2.0
+401924768,2027,2027-01-01,2217,Fairfield Stags,4873160,Qadir Martin,False,15,6.0
+401924768,2027,2027-01-01,2217,Fairfield Stags,5455006,Jaden Brown,False,19,6.0
+401924768,2027,2027-01-01,2217,Fairfield Stags,5455004,Cole Edelen,False,13,10.0
+401924768,2027,2027-01-01,2217,Fairfield Stags,5105888,Noah Best,False,2,0.0
+401924768,2027,2027-01-01,2520,Rider Broncs,5315065,Kam Wylie,True,12,2.0
+401924768,2027,2027-01-01,2520,Rider Broncs,5241469,Rich Brisco,True,36,15.0
+401924768,2027,2027-01-01,2520,Rider Broncs,5176065,Mark Butler,True,30,10.0
+401924768,2027,2027-01-01,2520,Rider Broncs,5106463,Bryce Baker,True,35,11.0
+401924768,2027,2027-01-01,2520,Rider Broncs,5105717,Khalil Farmer,True,30,10.0
+401924768,2027,2027-01-01,2520,Rider Broncs,5455073,Segun Ezekiel Obe,False,6,0.0
+401924768,2027,2027-01-01,2520,Rider Broncs,5174941,Horace Simmons Jr.,False,4,0.0
+401924768,2027,2027-01-01,2520,Rider Broncs,5455077,JJ Washington,False,1,0.0
+401924768,2027,2027-01-01,2520,Rider Broncs,5455076,Mikes Connelly,False,2,0.0
+401924768,2027,2027-01-01,2520,Rider Broncs,5455074,Nasir Washington,False,10,7.0
+401924768,2027,2027-01-01,2520,Rider Broncs,5210793,Richie Rosa,False,14,5.0
+401924768,2027,2027-01-01,2520,Rider Broncs,5144371,Ty Bevins,False,20,7.0
